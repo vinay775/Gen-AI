@@ -1,0 +1,16 @@
+from langchain_huggingface import ChatHuggingFace,HuggingFaceEndpoint
+from dotenv import load_dotenv
+
+load_dotenv()
+
+llm = HuggingFaceEndpoint(
+    repo_id="meta-llama/Llama-3.2-3B-Instruct",
+    task="text-generation",
+    provider="novita",
+)
+
+model = ChatHuggingFace(llm=llm) 
+
+response = model.invoke("What is the capital of India?")
+
+print(response.content)
